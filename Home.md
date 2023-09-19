@@ -65,10 +65,15 @@ partition(A, p, r) {
 # 数据结构与算法
 ## LRU(Least Recently Used)
 ### 思路
-1. `cacche`必须有序，如此才可以快速的区分数据的使用新旧
+1. `cache`必须有序，如此才可以快速的区分数据的使用新旧
 2. 需要在`cache`中快速的找到某个`key`是否存在并得到对应的`val`
 3. 每次访问`cache`中的某个`key`,需要将其变为最新的，所以`cache`需要支持在任意位置快速插入和移除元素
 
 总结：为了满足2 可以使用`map`来进行构建，为了满足 1、3 可以使用双向链表来构建
 
+
+## LFU(Least Frequently Used)
+### 思路
+1. 需要在`cache`中快速的找到某个`key`是否存在并得到对应的`val`(`keyToVal`), 更新其访问次数(`keyToFreq`)，更新频率对应的key链表(`freqToKeyLinked`的`remove` 和 `add`函数)
+2. 如果`cache`已满，需要在下一次`put`时找到访问频率最小的`key`列表中最旧的元素(`freqToKeyLinked`的`remove`函数),留一个`minFreq`作为标记
 
